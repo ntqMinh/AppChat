@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mon Chat</string>
+    <string name="tab_chats">Trò chuyện</string>
+    <string name="tab_profile">Tài khoản</string>
+    <string name="search_title">Tìm người dùng</string>
+    <string name="search_hint">Tìm theo tên hoặc SĐT</string>
+    <string name="create_group_title">Tạo nhóm chat</string>
+    <string name="group_name_hint">Tên nhóm</string>
+    <string name="select_members">Chọn thành viên</string>
+    <string name="create_group_btn">Tạo nhóm</string>
+    <string name="group_chat_default">Nhóm chat</string>
+    <string name="no_conversations">Chưa có cuộc trò chuyện nào.\nBấm Tìm kiếm để bắt đầu nhắn tin!</string>
+
+    <string name="profile_avatar">Ảnh đại diện</string>
+    <string name="change_avatar">Đổi ảnh đại diện</string>
+    <string name="username_hint">Tên hiển thị</string>
+    <string name="update_profile">Cập nhật hồ sơ</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="language_label">Ngôn ngữ</string>
+    <string name="lang_english">English</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
+
+    <string name="user_profile_title">Thông tin cá nhân</string>
+    <string name="send_message_btn">Nhắn tin</string>
+    <string name="attach_file">Đính kèm tệp</string>
+    <string name="type_message_hint">Nhập tin nhắn...</string>
+    <string name="enter_message_error">Vui lòng nhập tin nhắn trước khi gửi</string>
+
+    <string name="attach_title">Gửi Media / Tài liệu (Tối đa 100MB)</string>
+    <string name="media_image">Hình ảnh</string>
+    <string name="media_video">Video</string>
+    <string name="media_audio">Âm thanh (Audio)</string>
+    <string name="media_document">Tài liệu / Tệp (PDF, DOCX, XLSX, ZIP...)</string>
+
+    <string name="uploading">Đang tải lên...</string>
+    <string name="avatar_updated">Đã cập nhật ảnh đại diện</string>
+    <string name="profile_updated">Đã cập nhật hồ sơ</string>
+    <string name="username_empty_error">Tên hiển thị không được để trống</string>
+    <string name="file_too_large">Tệp vượt quá giới hạn 100MB</string>
+    <string name="upload_failed">Tải lên thất bại: %1$s</string>
+    <string name="update_failed">Cập nhật thất bại: %1$s</string>
+    <string name="cannot_open_file">Không tìm thấy ứng dụng để mở tệp này</string>
+
+    <string name="login_successful">Đăng nhập thành công</string>
+    <string name="login_failed">Đăng nhập thất bại</string>
+
+    <string name="status_online">Đang hoạt động</string>
+    <string name="status_typing">Đang nhập...</string>
+    <string name="status_someone_typing">Có người đang nhập...</string>
+    <string name="status_last_seen">Hoạt động %1$s</string>
+    <string name="status_sent">✓ Đã gửi</string>
+    <string name="status_delivered">✓✓ Đã nhận</string>
+    <string name="status_seen">✓✓ Đã xem</string>
+    <string name="status_seen_group">✓✓ Đã xem (%1$d)</string>
+
+    <string name="message_recalled">Tin nhắn đã được thu hồi</string>
+    <string name="edited_tag">đã sửa</string>
+    <string name="replying_to">Trả lời %1$s: %2$s</string>
+    <string name="pinned_prefix">📌 %1$s</string>
+    <string name="search_messages_title">Tìm tin nhắn</string>
+    <string name="search_messages_hint">Tìm kiếm tin nhắn...</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_text">Văn bản</string>
+
+    <string name="action_title">Tùy chọn tin nhắn</string>
+    <string name="action_reply">Trả lời</string>
+    <string name="action_forward">Chuyển tiếp</string>
+    <string name="action_edit">Sửa tin nhắn</string>
+    <string name="action_pin">Ghim tin nhắn</string>
+    <string name="action_unpin">Bỏ ghim</string>
+    <string name="action_delete_me">Xóa phía mình</string>
+    <string name="action_recall">Thu hồi cả hai bên</string>
+    <string name="edit_message_title">Sửa tin nhắn</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="forward_to_title">Chuyển tiếp đến</string>
+    <string name="forwarded_success">Đã chuyển tiếp tin nhắn</string>
+</resources>

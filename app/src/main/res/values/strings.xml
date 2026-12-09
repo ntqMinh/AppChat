@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mon Chat</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_profile">Profile</string>
+    <string name="search_title">Search User</string>
+    <string name="search_hint">Search by name or phone</string>
+    <string name="create_group_title">Create Group</string>
+    <string name="group_name_hint">Group Name</string>
+    <string name="select_members">Select Members</string>
+    <string name="create_group_btn">Create Group</string>
+    <string name="group_chat_default">Group Chat</string>
+    <string name="no_conversations">No conversations yet.\nTap Search to start chatting!</string>
+
+    <string name="profile_avatar">Profile avatar</string>
+    <string name="change_avatar">Change Avatar</string>
+    <string name="username_hint">Username</string>
+    <string name="update_profile">Update Profile</string>
+    <string name="logout">Logout</string>
+    <string name="language_label">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
+
+    <string name="user_profile_title">User Profile</string>
+    <string name="send_message_btn">Send Message</string>
+    <string name="attach_file">Attach file</string>
+    <string name="type_message_hint">Type your message here...</string>
+    <string name="enter_message_error">Enter a message before sending</string>
+
+    <string name="attach_title">Send Media / File (Max 100MB)</string>
+    <string name="media_image">Image</string>
+    <string name="media_video">Video</string>
+    <string name="media_audio">Audio</string>
+    <string name="media_document">Document / File (PDF, DOCX, XLSX, ZIP...)</string>
+
+    <string name="uploading">Uploading...</string>
+    <string name="avatar_updated">Avatar updated</string>
+    <string name="profile_updated">Profile updated</string>
+    <string name="username_empty_error">Username cannot be empty</string>
+    <string name="file_too_large">File exceeds 100MB limit</string>
+    <string name="upload_failed">Upload failed: %1$s</string>
+    <string name="update_failed">Update failed: %1$s</string>
+    <string name="cannot_open_file">No app found to open this file</string>
+
+    <string name="login_successful">Login Successful</string>
+    <string name="login_failed">Login Failed</string>
+
+    <string name="status_online">Online</string>
+    <string name="status_typing">Typing...</string>
+    <string name="status_someone_typing">Someone is typing...</string>
+    <string name="status_last_seen">Last seen %1$s</string>
+    <string name="status_sent">✓ Sent</string>
+    <string name="status_delivered">✓✓ Delivered</string>
+    <string name="status_seen">✓✓ Seen</string>
+    <string name="status_seen_group">✓✓ Seen (%1$d)</string>
+
+    <string name="message_recalled">Message recalled</string>
+    <string name="edited_tag">edited</string>
+    <string name="replying_to">Replying to %1$s: %2$s</string>
+    <string name="pinned_prefix">📌 %1$s</string>
+    <string name="search_messages_title">Search messages</string>
+    <string name="search_messages_hint">Search messages...</string>
+    <string name="filter_all">All</string>
+    <string name="filter_text">Text</string>
+
+    <string name="action_title">Message Options</string>
+    <string name="action_reply">Reply</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_pin">Pin message</string>
+    <string name="action_unpin">Unpin message</string>
+    <string name="action_delete_me">Delete for me</string>
+    <string name="action_recall">Recall for everyone</string>
+    <string name="edit_message_title">Edit message</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="forward_to_title">Forward to</string>
+    <string name="forwarded_success">Message forwarded</string>
+</resources>

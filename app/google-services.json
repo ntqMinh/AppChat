@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "942766213311",
+    "project_id": "chat-app-n3",
+    "storage_bucket": "chat-app-n3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:942766213311:android:0de6e8b00b4b6291db1e0a",
+        "android_client_info": {
+          "package_name": "vn.edu.course.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClCQ9pWbi7F2jcAmyk1oWdrTgI73uSNac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
