@@ -11,8 +11,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.firebase.ui.database.FirebaseRecyclerAdapter;
-import com.firebase.ui.database.FirebaseRecyclerOptions;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import vn.edu.course.chat.ImageLoader;
 import vn.edu.course.chat.R;
@@ -21,42 +23,19 @@ import vn.edu.course.chat.activities.ChatActivity;
 import vn.edu.course.chat.activities.UserProfileActivity;
 import vn.edu.course.chat.models.Users;
 
-public class SearchUserAdapter extends FirebaseRecyclerAdapter<Users, SearchUserAdapter.UserViewHolder> {
+public class SearchUserAdapter extends RecyclerView.Adapter<SearchUserAdapter.UserViewHolder> {
 
-    public SearchUserAdapter(@NonNull FirebaseRecyclerOptions<Users> options) {
-        super(options);
-    }
+    private final List<Users> users = new ArrayList<>();
+    private final Set<String> friendIds = new HashSet<>();
 
-    @Override
-    protected void onBindViewHolder(@NonNull UserViewHolder holder, int position, @NonNull Users model) {
-        String phone = model.getPhoneNumber() != null ? model.getPhoneNumber() : "";
-        String displayPhone = phone.startsWith("0") ? phone.substring(1) : phone;
-        holder.userNumber.setText("+84 " + displayPhone);
-
-        if (model.getUid() != null && model.getUid().equals(Utils.getUserId())) {
-            holder.userName.setText(model.getUserName() + " (You)");
-        } else {
-            holder.userName.setText(model.getUserName());
+    public void submitList(List<Users> list, Set<String> friends) {
+        users.clear();
+        users.addAll(list);
+        friendIds.clear();
+        if (friends != null) {
+            friendIds.addAll(friends);
         }
-
-        ImageLoader.load(holder.avatar, model.getAvatarUrl(), R.drawable.ic_person);
-
-        holder.avatar.setOnClickListener(v -> {
-            Context context = v.getContext();
-            Intent intent = new Intent(context, UserProfileActivity.class);
-            intent.putExtra("userId", model.getUid());
-            context.startActivity(intent);
-        });
-
-        holder.itemView.setOnClickListener(v -> {
-            Context context = v.getContext();
-            Intent intent = new Intent(context, ChatActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            intent.putExtra("userId", model.getUid());
-            intent.putExtra("userName", model.getUserName());
-            intent.putExtra("phoneNumber", model.getPhoneNumber());
-            context.startActivity(intent);
-        });
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -65,6 +44,52 @@ public class SearchUserAdapter extends FirebaseRecyclerAdapter<Users, SearchUser
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.search_user_row, parent, false);
         return new UserViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
+        Users model = users.get(position);
+        String phone = model.getPhoneNumber() != null ? model.getPhoneNumber() : "";
+        String displayPhone = phone.startsWith("0") ? phone.substring(1) : phone;
+        holder.userNumber.setText("+84 " + displayPhone);
+
+        boolean isSelf = model.getUid() != null && model.getUid().equals(Utils.getUserId());
+        boolean isFriend = model.getUid() != null && friendIds.contains(model.getUid());
+
+        if (isSelf) {
+            holder.userName.setText(model.getUserName() + " (You)");
+        } else {
+            holder.userName.setText(model.getUserName());
+        }
+
+        ImageLoader.load(holder.avatar, model.getAvatarUrl(), R.drawable.ic_person);
+
+        holder.avatar.setOnClickListener(v -> openProfile(v.getContext(), model));
+
+        holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+            if (isFriend || isSelf) {
+                Intent intent = new Intent(context, ChatActivity.class);
+                intent.putExtra("isGroup", false);
+                intent.putExtra("userId", model.getUid());
+                intent.putExtra("userName", model.getUserName());
+                intent.putExtra("phoneNumber", model.getPhoneNumber());
+                context.startActivity(intent);
+            } else {
+                openProfile(context, model);
+            }
+        });
+    }
+
+    private void openProfile(Context context, Users model) {
+        Intent intent = new Intent(context, UserProfileActivity.class);
+        intent.putExtra("userId", model.getUid());
+        context.startActivity(intent);
+    }
+
+    @Override
+    public int getItemCount() {
+        return users.size();
     }
 
     public static class UserViewHolder extends RecyclerView.ViewHolder {

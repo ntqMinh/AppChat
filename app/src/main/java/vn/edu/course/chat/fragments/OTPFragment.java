@@ -51,8 +51,10 @@ public class OTPFragment extends Fragment {
             Toast.makeText(requireContext(), "Missing phone number", Toast.LENGTH_SHORT).show();
             return;
         }
-        Toast.makeText(requireContext(), "Sending OTP...", Toast.LENGTH_SHORT).show();
-        sendOTP();
+        if (savedInstanceState == null && viewModel.verificationId.getValue() == null) {
+            Toast.makeText(requireContext(), "Sending OTP...", Toast.LENGTH_SHORT).show();
+            sendOTP();
+        }
     }
 
     @Override
@@ -104,7 +106,11 @@ public class OTPFragment extends Fragment {
                 Toast.makeText(requireContext(), getString(R.string.login_successful), Toast.LENGTH_SHORT).show();
                 checkExistingUserAndNavigate();
             } else {
-                Toast.makeText(requireContext(), getString(R.string.login_failed), Toast.LENGTH_SHORT).show();
+                String err = viewModel.errorMessage.getValue();
+                String msg = (err != null && !err.isEmpty())
+                        ? getString(R.string.login_failed) + ": " + err
+                        : getString(R.string.login_failed);
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show();
             }
         });
     }

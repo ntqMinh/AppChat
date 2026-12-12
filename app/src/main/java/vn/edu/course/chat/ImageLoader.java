@@ -31,19 +31,24 @@ public class ImageLoader {
 
     public static void load(ImageView imageView, String url, int placeholderResId) {
         if (url == null || url.trim().isEmpty()) {
-            imageView.setImageResource(placeholderResId);
             imageView.setTag(null);
+            imageView.setImageResource(placeholderResId);
             return;
         }
 
-        imageView.setTag(url);
         Bitmap cached = memoryCache.get(url);
         if (cached != null) {
+            imageView.setTag(url);
             imageView.setImageBitmap(cached);
             return;
         }
 
-        imageView.setImageResource(placeholderResId);
+        Object currentTag = imageView.getTag();
+        if (!url.equals(currentTag)) {
+            imageView.setTag(url);
+            imageView.setImageResource(placeholderResId);
+        }
+
         executor.execute(() -> {
             Bitmap bmp = downloadBitmap(url);
             if (bmp != null) {

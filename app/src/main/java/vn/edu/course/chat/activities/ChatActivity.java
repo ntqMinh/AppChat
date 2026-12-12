@@ -81,8 +81,11 @@ public class ChatActivity extends AppCompatActivity {
     private ValueEventListener otherUserListener;
     private DatabaseReference typingRef;
     private ValueEventListener typingListener;
+    private DatabaseReference friendCheckRef;
+    private ValueEventListener friendCheckListener;
 
     private ActivityResultLauncher<String[]> filePickerLauncher;
+    private ActivityResultLauncher<Intent> groupInfoLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,6 +118,14 @@ public class ChatActivity extends AppCompatActivity {
                     }
                 });
 
+        groupInfoLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        finish();
+                    }
+                });
+
         isGroup = getIntent().getBooleanExtra("isGroup", false);
 
         loadCurrentUserName();
@@ -129,6 +140,13 @@ public class ChatActivity extends AppCompatActivity {
         binding.btnUnpin.setOnClickListener(v -> unpinMessage());
         binding.pinnedBanner.setOnClickListener(v -> scrollToPinnedMessage());
         binding.attachBtn.setOnClickListener(v -> showAttachmentPicker());
+        binding.btnOpenProfileToAdd.setOnClickListener(v -> {
+            if (!user2Id.isEmpty()) {
+                Intent intent = new Intent(this, UserProfileActivity.class);
+                intent.putExtra("userId", user2Id);
+                startActivity(intent);
+            }
+        });
 
         binding.sendBtn.setOnClickListener(v -> {
             String message = binding.etMessage.getText() != null
@@ -343,6 +361,26 @@ public class ChatActivity extends AppCompatActivity {
                 public void onCancelled(@NonNull DatabaseError error) {}
             };
             otherUserRef.addValueEventListener(otherUserListener);
+
+            String myUid = Utils.getUserId();
+            if (!myUid.isEmpty() && !myUid.equals(user2Id)) {
+                friendCheckRef = FirebaseDatabase.getInstance()
+                        .getReference("Friends")
+                        .child(myUid)
+                        .child(user2Id);
+                friendCheckListener = new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        boolean areFriends = Boolean.TRUE.equals(snapshot.getValue(Boolean.class));
+                        binding.bottomLayout.setVisibility(areFriends ? View.VISIBLE : View.GONE);
+                        binding.friendRequiredBanner.setVisibility(areFriends ? View.GONE : View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {}
+                };
+                friendCheckRef.addValueEventListener(friendCheckListener);
+            }
         }
     }
 
@@ -559,25 +597,38 @@ public class ChatActivity extends AppCompatActivity {
     private void showForwardDialog(MessageModel msg) {
         String myUid = Utils.getUserId();
         FirebaseDatabase.getInstance()
-                .getReference("AllUsers")
-                .child("Users")
+                .getReference("Friends")
+                .child(myUid)
                 .get()
-                .addOnSuccessListener(snapshot -> {
-                    List<Users> targets = new ArrayList<>();
-                    List<String> names = new ArrayList<>();
-                    for (DataSnapshot child : snapshot.getChildren()) {
-                        Users u = child.getValue(Users.class);
-                        if (u != null && u.getUid() != null && !u.getUid().equals(myUid)) {
-                            targets.add(u);
-                            names.add(u.getUserName() != null ? u.getUserName() : u.getPhoneNumber());
+                .addOnSuccessListener(friendSnap -> {
+                    java.util.Set<String> friendIds = new java.util.HashSet<>();
+                    for (DataSnapshot c : friendSnap.getChildren()) {
+                        if (Boolean.TRUE.equals(c.getValue(Boolean.class))) {
+                            friendIds.add(c.getKey());
                         }
                     }
-                    if (targets.isEmpty()) return;
-                    new AlertDialog.Builder(this)
-                            .setTitle(getString(R.string.forward_to_title))
-                            .setItems(names.toArray(new String[0]), (d, which) ->
-                                    forwardMessageToUser(msg, targets.get(which)))
-                            .show();
+
+                    FirebaseDatabase.getInstance()
+                            .getReference("AllUsers")
+                            .child("Users")
+                            .get()
+                            .addOnSuccessListener(snapshot -> {
+                                List<Users> targets = new ArrayList<>();
+                                List<String> names = new ArrayList<>();
+                                for (DataSnapshot child : snapshot.getChildren()) {
+                                    Users u = child.getValue(Users.class);
+                                    if (u != null && u.getUid() != null && friendIds.contains(u.getUid())) {
+                                        targets.add(u);
+                                        names.add(u.getUserName() != null ? u.getUserName() : u.getPhoneNumber());
+                                    }
+                                }
+                                if (targets.isEmpty()) return;
+                                new AlertDialog.Builder(this)
+                                        .setTitle(getString(R.string.forward_to_title))
+                                        .setItems(names.toArray(new String[0]), (d, which) ->
+                                                forwardMessageToUser(msg, targets.get(which)))
+                                        .show();
+                            });
                 });
     }
 
@@ -777,6 +828,13 @@ public class ChatActivity extends AppCompatActivity {
             binding.toolbar.setTitle(groupName != null && !groupName.isEmpty()
                     ? groupName
                     : getString(R.string.group_chat_default));
+            binding.toolbar.setOnClickListener(v -> {
+                if (!chatRoomId.isEmpty()) {
+                    Intent intent = new Intent(this, GroupInfoActivity.class);
+                    intent.putExtra("chatRoomId", chatRoomId);
+                    groupInfoLauncher.launch(intent);
+                }
+            });
         } else {
             String otherUser = getIntent().getStringExtra("userName");
             if (otherUser != null) {
@@ -838,6 +896,9 @@ public class ChatActivity extends AppCompatActivity {
         }
         if (typingRef != null && typingListener != null) {
             typingRef.removeEventListener(typingListener);
+        }
+        if (friendCheckRef != null && friendCheckListener != null) {
+            friendCheckRef.removeEventListener(friendCheckListener);
         }
     }
 }

@@ -73,26 +73,51 @@ public class CreateGroupActivity extends AppCompatActivity {
     private void loadAllUsers() {
         String currentUserId = Utils.getUserId();
         FirebaseDatabase.getInstance()
-                .getReference("AllUsers")
-                .child("Users")
+                .getReference("Friends")
+                .child(currentUserId)
                 .addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        List<Users> list = new ArrayList<>();
-                        for (DataSnapshot child : snapshot.getChildren()) {
-                            Users user = child.getValue(Users.class);
-                            if (user != null && user.getUid() != null
-                                    && !user.getUid().equals(currentUserId)) {
-                                list.add(user);
+                    public void onDataChange(@NonNull DataSnapshot friendSnap) {
+                        java.util.Set<String> friendIds = new java.util.HashSet<>();
+                        for (DataSnapshot c : friendSnap.getChildren()) {
+                            if (Boolean.TRUE.equals(c.getValue(Boolean.class))) {
+                                friendIds.add(c.getKey());
                             }
                         }
-                        adapter.submitList(list);
+
+                        FirebaseDatabase.getInstance()
+                                .getReference("AllUsers")
+                                .child("Users")
+                                .addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                        List<Users> list = new ArrayList<>();
+                                        for (DataSnapshot child : snapshot.getChildren()) {
+                                            Users user = child.getValue(Users.class);
+                                            if (user != null && user.getUid() != null
+                                                    && friendIds.contains(user.getUid())) {
+                                                list.add(user);
+                                            }
+                                        }
+                                        adapter.submitList(list);
+                                        if (list.isEmpty()) {
+                                            Toast.makeText(CreateGroupActivity.this,
+                                                    getString(R.string.no_friends_for_group), Toast.LENGTH_LONG).show();
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
+                                        Toast.makeText(CreateGroupActivity.this,
+                                                "Failed to load users", Toast.LENGTH_SHORT).show();
+                                    }
+                                });
                     }
 
                     @Override
                     public void onCancelled(@NonNull DatabaseError error) {
                         Toast.makeText(CreateGroupActivity.this,
-                                "Failed to load users", Toast.LENGTH_SHORT).show();
+                                "Failed to load friends", Toast.LENGTH_SHORT).show();
                     }
                 });
     }
@@ -133,6 +158,7 @@ public class CreateGroupActivity extends AppCompatActivity {
                 true,
                 groupName
         );
+        groupRoom.setAdminId(currentUserId);
 
         chatRoomRef.child(groupId).setValue(groupRoom).addOnSuccessListener(unused -> {
             Intent intent = new Intent(CreateGroupActivity.this, ChatActivity.class);

@@ -5,6 +5,7 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import vn.edu.course.chat.activities.SearchUserActivity;
 import vn.edu.course.chat.models.ChatRoomModel;
 import vn.edu.course.chat.models.MessageModel;
 import vn.edu.course.chat.models.Users;
@@ -103,5 +104,17 @@ public class ChatAppUnitTest {
         assertEquals("Bob", msg.getReplyToSender());
         assertTrue(msg.isEdited());
         assertFalse(msg.isRecalled());
+    }
+
+    @Test
+    public void searchQuery_detectsPhoneVsName_andGroupAdmin() {
+        assertTrue(SearchUserActivity.isPhoneQuery("0912345678"));
+        assertTrue(SearchUserActivity.isPhoneQuery("+84 912 345 678"));
+        assertFalse(SearchUserActivity.isPhoneQuery("Nguyen Van A"));
+        assertFalse(SearchUserActivity.isPhoneQuery(""));
+
+        ChatRoomModel room = new ChatRoomModel();
+        room.setAdminId("admin_uid");
+        assertEquals("admin_uid", room.getAdminId());
     }
 }

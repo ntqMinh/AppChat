@@ -76,4 +76,40 @@
     <string name="cancel">Hủy</string>
     <string name="forward_to_title">Chuyển tiếp đến</string>
     <string name="forwarded_success">Đã chuyển tiếp tin nhắn</string>
+
+    <string name="group_info_title">Thông tin nhóm</string>
+    <string name="member_count_fmt">%1$d thành viên</string>
+    <string name="add_member_btn">Thêm thành viên</string>
+    <string name="disband_group_btn">Giải tán nhóm</string>
+    <string name="leave_group_btn">Rời nhóm</string>
+    <string name="disband_confirm">Bạn có chắc chắn muốn giải tán nhóm này cho tất cả thành viên không?</string>
+    <string name="group_disbanded_msg">Nhóm đã bị giải tán</string>
+    <string name="group_admin_label">Trưởng nhóm</string>
+    <string name="make_admin_option">Chuyển quyền trưởng nhóm</string>
+    <string name="remove_member_option">Xóa khỏi nhóm</string>
+    <string name="admin_transferred">Đã chuyển quyền trưởng nhóm</string>
+    <string name="member_added">Đã thêm thành viên</string>
+    <string name="member_removed">Đã xóa thành viên</string>
+    <string name="no_friends_to_add">Không còn bạn bè nào để thêm</string>
+    <string name="no_friends_for_group">Hãy kết bạn trước khi tạo nhóm</string>
+
+    <string name="friends_title">Bạn bè &amp; Lời mời</string>
+    <string name="friend_requests_header">Lời mời kết bạn</string>
+    <string name="no_friend_requests">Không có lời mời kết bạn nào</string>
+    <string name="friends_list_header">Danh sách bạn bè</string>
+    <string name="friends_count_header">Bạn bè (%1$d)</string>
+    <string name="no_friends_yet">Chưa có bạn bè nào</string>
+    <string name="accept_btn">Chấp nhận</string>
+    <string name="decline_btn">Từ chối</string>
+    <string name="add_friend_btn">Kết bạn</string>
+    <string name="unfriend_btn">Hủy kết bạn</string>
+    <string name="accept_friend_btn">Chấp nhận kết bạn</string>
+    <string name="cancel_request_btn">Hủy lời mời</string>
+    <string name="friend_accepted">Hai bạn đã trở thành bạn bè</string>
+    <string name="unfriended_msg">Đã hủy kết bạn</string>
+    <string name="request_sent_msg">Đã gửi lời mời kết bạn</string>
+    <string name="request_cancelled_msg">Đã hủy lời mời kết bạn</string>
+    <string name="friend_required_to_chat">Hai bạn cần kết bạn để có thể nhắn tin</string>
+    <string name="search_name_friends_only">Chỉ tìm được theo tên với người đã kết bạn. Hãy nhập số điện thoại để tìm người lạ.</string>
+    <string name="no_user_found">Không tìm thấy người dùng phù hợp</string>
 </resources>

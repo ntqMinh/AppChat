@@ -24,6 +24,7 @@ import vn.edu.course.chat.R;
 import vn.edu.course.chat.SupabaseStorageHelper;
 import vn.edu.course.chat.Utils;
 import vn.edu.course.chat.activities.AuthActivity;
+import vn.edu.course.chat.activities.FriendsActivity;
 import vn.edu.course.chat.databinding.FragmentProfileBinding;
 import vn.edu.course.chat.models.Users;
 
@@ -64,6 +65,8 @@ public class ProfileFragment extends Fragment {
         binding.btnChangeAvatar.setOnClickListener(v -> avatarPickerLauncher.launch("image/*"));
         binding.cardAvatar.setOnClickListener(v -> avatarPickerLauncher.launch("image/*"));
         binding.btnUpdateProfile.setOnClickListener(v -> updateProfile());
+        binding.btnFriends.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), FriendsActivity.class)));
         binding.btnLogout.setOnClickListener(v -> logout());
         binding.btnLangEn.setOnClickListener(v -> setLanguage("en"));
         binding.btnLangVi.setOnClickListener(v -> setLanguage("vi"));

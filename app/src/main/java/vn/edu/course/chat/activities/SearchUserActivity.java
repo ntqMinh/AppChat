@@ -1,6 +1,7 @@
 package vn.edu.course.chat.activities;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -10,10 +11,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.firebase.ui.database.FirebaseRecyclerOptions;
-import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.Query;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 import vn.edu.course.chat.R;
 import vn.edu.course.chat.Utils;
@@ -42,27 +47,40 @@ public class SearchUserActivity extends AppCompatActivity {
         });
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
+        binding.toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.search) {
+                triggerSearch();
+                return true;
+            }
+            return false;
+        });
+
+        adapter = new SearchUserAdapter();
+        binding.userList.setLayoutManager(new LinearLayoutManager(this));
+        binding.userList.setAdapter(adapter);
 
         if (savedInstanceState != null) {
             lastQuery = savedInstanceState.getString(KEY_LAST_QUERY, "");
             if (!lastQuery.isEmpty()) {
                 binding.etSearch.setText(lastQuery);
-                setupSearchRecyclerView(lastQuery);
+                performSearch(lastQuery);
             }
         }
 
-        binding.searchBtn.setOnClickListener(v -> {
-            String searchText = binding.etSearch.getText() != null
-                    ? binding.etSearch.getText().toString().trim()
-                    : "";
+        binding.searchBtn.setOnClickListener(v -> triggerSearch());
+    }
 
-            if (searchText.isEmpty()) {
-                binding.etSearch.setError("Please enter a name or phone number");
-            } else {
-                lastQuery = searchText;
-                setupSearchRecyclerView(searchText);
-            }
-        });
+    private void triggerSearch() {
+        String searchText = binding.etSearch.getText() != null
+                ? binding.etSearch.getText().toString().trim()
+                : "";
+
+        if (searchText.isEmpty()) {
+            binding.etSearch.setError(getString(R.string.search_hint));
+        } else {
+            lastQuery = searchText;
+            performSearch(searchText);
+        }
     }
 
     @Override
@@ -71,54 +89,72 @@ public class SearchUserActivity extends AppCompatActivity {
         outState.putString(KEY_LAST_QUERY, lastQuery);
     }
 
-    private void setupSearchRecyclerView(String searchText) {
-        if (adapter != null) {
-            adapter.stopListening();
-        }
+    private void performSearch(String searchText) {
+        String myUid = Utils.getUserId();
+        if (myUid.isEmpty()) return;
 
-        DatabaseReference usersRef = FirebaseDatabase.getInstance()
+        boolean phoneSearch = isPhoneQuery(searchText);
+
+        FirebaseDatabase.getInstance()
+                .getReference("Friends")
+                .child(myUid)
+                .get()
+                .addOnSuccessListener(friendSnap -> {
+                    Set<String> friendIds = new HashSet<>();
+                    for (DataSnapshot c : friendSnap.getChildren()) {
+                        if (Boolean.TRUE.equals(c.getValue(Boolean.class))) {
+                            friendIds.add(c.getKey());
+                        }
+                    }
+                    queryUsers(searchText, phoneSearch, friendIds);
+                })
+                .addOnFailureListener(e -> queryUsers(searchText, phoneSearch, new HashSet<>()));
+    }
+
+    private void queryUsers(String searchText, boolean phoneSearch, Set<String> friendIds) {
+        String normalizedQuery = Utils.normalizePhoneNumber(searchText);
+        String lowerQuery = searchText.toLowerCase(Locale.getDefault());
+
+        FirebaseDatabase.getInstance()
                 .getReference("AllUsers")
-                .child("Users");
+                .child("Users")
+                .get()
+                .addOnSuccessListener(usersSnap -> {
+                    List<Users> results = new ArrayList<>();
+                    for (DataSnapshot child : usersSnap.getChildren()) {
+                        Users u = child.getValue(Users.class);
+                        if (u == null || u.getUid() == null) continue;
 
-        Query query;
-        if (isPhoneQuery(searchText)) {
-            String normalizedPhone = Utils.normalizePhoneNumber(searchText);
-            query = usersRef.orderByChild("phoneNumber")
-                    .startAt(normalizedPhone)
-                    .endAt(normalizedPhone + "\uf8ff");
-        } else {
-            query = usersRef.orderByChild("userName")
-                    .startAt(searchText)
-                    .endAt(searchText + "\uf8ff");
-        }
-
-        FirebaseRecyclerOptions<Users> options = new FirebaseRecyclerOptions.Builder<Users>()
-                .setQuery(query, Users.class)
-                .build();
-
-        adapter = new SearchUserAdapter(options);
-        binding.userList.setLayoutManager(new LinearLayoutManager(this));
-        binding.userList.setAdapter(adapter);
-        adapter.startListening();
+                        if (phoneSearch) {
+                            String normalizedUserPhone = Utils.normalizePhoneNumber(u.getPhoneNumber());
+                            if (!normalizedQuery.isEmpty() && normalizedUserPhone.contains(normalizedQuery)) {
+                                results.add(u);
+                            }
+                        } else if (friendIds.contains(u.getUid())) {
+                            String name = u.getUserName() != null
+                                    ? u.getUserName().toLowerCase(Locale.getDefault())
+                                    : "";
+                            if (name.contains(lowerQuery)) {
+                                results.add(u);
+                            }
+                        }
+                    }
+                    adapter.submitList(results, friendIds);
+                    if (results.isEmpty()) {
+                        Toast.makeText(
+                                this,
+                                phoneSearch
+                                        ? getString(R.string.no_user_found)
+                                        : getString(R.string.search_name_friends_only),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show());
     }
 
-    private boolean isPhoneQuery(String input) {
-        return input.matches("^[+\\d\\s.-]+$");
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        if (adapter != null) {
-            adapter.startListening();
-        }
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        if (adapter != null) {
-            adapter.stopListening();
-        }
+    public static boolean isPhoneQuery(String input) {
+        return input != null && input.matches("^[+\\d\\s.-]+$");
     }
 }

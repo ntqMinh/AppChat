@@ -81,7 +81,20 @@
                     android:backgroundTint="@color/blue"
                     android:text="@string/send_message_btn"
                     android:textColor="@color/white"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_friend_action"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/add_friend_btn"
+                    android:textColor="@color/blue"
+                    android:textSize="16sp"
+                    android:visibility="visible"
+                    app:strokeColor="@color/blue" />
 
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>

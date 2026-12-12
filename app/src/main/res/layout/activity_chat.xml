@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
+    android:orientation="vertical"
     tools:context=".activities.ChatActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -24,7 +25,6 @@
         android:id="@+id/pinnedBanner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/toolbar"
         android:background="#E3F2FD"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -58,7 +58,6 @@
         android:id="@+id/searchBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/pinnedBanner"
         android:background="#F5F5F5"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -96,15 +95,15 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/messageList"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/replyBanner"
-        android:layout_below="@id/searchBarLayout" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingVertical="6dp" />
 
     <LinearLayout
         android:id="@+id/replyBanner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/pb_upload"
         android:background="#EEEEEE"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -138,23 +137,56 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/bottom_Layout"
         android:indeterminate="true"
         android:visibility="gone" />
 
-    <RelativeLayout
+    <LinearLayout
+        android:id="@+id/friendRequiredBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFF3E0"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/friend_required_to_chat"
+            android:textColor="@color/black"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_open_profile_to_add"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="@color/blue"
+            android:text="@string/add_friend_btn"
+            android:textColor="@color/white"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        app:dividerColor="#E0E0E0" />
+
+    <LinearLayout
         android:id="@+id/bottom_Layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:padding="9dp">
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp">
 
         <ImageView
             android:id="@+id/attachBtn"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
             android:contentDescription="@string/attach_file"
             android:padding="8dp"
             android:src="@drawable/ic_attach"
@@ -163,12 +195,10 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/til_message"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_marginHorizontal="6dp"
-            android:layout_toStartOf="@id/sendBtn"
-            android:layout_toEndOf="@id/attachBtn"
+            android:layout_weight="1"
             app:boxCornerRadiusBottomEnd="24dp"
             app:boxCornerRadiusBottomStart="24dp"
             app:boxCornerRadiusTopEnd="24dp"
@@ -183,23 +213,21 @@
                 android:hint="@string/type_message_hint"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="4"
-                android:minHeight="48dp"
-                android:paddingVertical="12dp"
+                android:minHeight="44dp"
+                android:paddingVertical="10dp"
                 android:textSize="16sp" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
         <ImageView
             android:id="@+id/sendBtn"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:contentDescription="@string/send_message_btn"
             android:padding="6dp"
             android:src="@drawable/ic_send"
             app:tint="@color/blue" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
-</RelativeLayout>
+</LinearLayout>

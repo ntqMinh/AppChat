@@ -10,6 +10,7 @@ public class ChatRoomModel {
     private String lastMessage;
     private boolean isGroup;
     private String groupName;
+    private String adminId;
     private String pinnedMessageId;
     private String pinnedMessageText;
 
@@ -21,6 +22,7 @@ public class ChatRoomModel {
         this.lastMessage = "";
         this.isGroup = false;
         this.groupName = "";
+        this.adminId = "";
         this.pinnedMessageId = "";
         this.pinnedMessageText = "";
     }
@@ -114,6 +116,14 @@ public class ChatRoomModel {
 
     public void setGroupName(String groupName) {
         this.groupName = groupName;
+    }
+
+    public String getAdminId() {
+        return adminId;
+    }
+
+    public void setAdminId(String adminId) {
+        this.adminId = adminId;
     }
 
     public String getPinnedMessageId() {

@@ -31,6 +31,9 @@ public class AuthViewModel extends ViewModel {
     private final MutableLiveData<Boolean> _isSignedIn = new MutableLiveData<>();
     public final LiveData<Boolean> isSignedIn = _isSignedIn;
 
+    private final MutableLiveData<String> _errorMessage = new MutableLiveData<>();
+    public final LiveData<String> errorMessage = _errorMessage;
+
     // Người dùng đã đăng nhập sẵn từ trước chưa (dùng ở SplashFragment để điều hướng)
     private final MutableLiveData<Boolean> _isCurrentUser = new MutableLiveData<>(false);
     public final LiveData<Boolean> isCurrentUser = _isCurrentUser;
@@ -78,10 +81,10 @@ public class AuthViewModel extends ViewModel {
         PhoneAuthProvider.verifyPhoneNumber(options);
     }
 
-    // Xác thực mã OTP người dùng nhập
     public void signInWithPhoneAuthCredential(String otp, Activity activity) {
         String id = _verificationId.getValue();
         if (id == null) {
+            _errorMessage.setValue("OTP has not been received yet. Please wait for 'OTP Sent' or check your connection.");
             _isSignedIn.setValue(false);
             return;
         }
@@ -93,6 +96,12 @@ public class AuthViewModel extends ViewModel {
     private void signInWithCredential(PhoneAuthCredential credential, Activity activity) {
         Utils.getFirebaseAuthInstance()
                 .signInWithCredential(credential)
-                .addOnCompleteListener(activity, task -> _isSignedIn.setValue(task.isSuccessful()));
+                .addOnCompleteListener(activity, task -> {
+                    if (!task.isSuccessful() && task.getException() != null) {
+                        Log.e("AuthViewModel", "Sign in failed", task.getException());
+                        _errorMessage.setValue(task.getException().getMessage());
+                    }
+                    _isSignedIn.setValue(task.isSuccessful());
+                });
     }
 }
