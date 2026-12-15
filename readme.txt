@@ -5,30 +5,17 @@ G3 CHAT - ỨNG DỤNG NHẮN TIN ANDROID (ĐỒ ÁN CUỐI KỲ LẬP TRÌNH DI
 1. GIỚI THIỆU ĐỀ TÀI
 --------------------
 G3 Chat là ứng dụng nhắn tin thời gian thực trên nền tảng Android (Java),
-<<<<<<< HEAD
 sử dụng Firebase Authentication (đăng nhập/đăng ký bằng Email & Mật khẩu hoặc
 Số điện thoại + OTP), Firebase Realtime Database (lưu trữ người dùng, bạn bè,
 phòng chat, tin nhắn) và Supabase Storage (lưu trữ ảnh đại diện và tệp multimedia).
-=======
-sử dụng Firebase Authentication (đăng nhập bằng số điện thoại + OTP),
-Firebase Realtime Database (lưu trữ người dùng, bạn bè, phòng chat, tin nhắn)
-và Supabase Storage (lưu trữ ảnh đại diện và tệp multimedia).
->>>>>>> 39dbfa31ba9c1a0085bcb0936944cd7de35472de
 
 2. CÁC TÍNH NĂNG ĐÃ HOÀN THIỆN
 ------------------------------
 [Chức năng cơ bản]
-<<<<<<< HEAD
 - Đăng nhập / đăng ký bằng Email & Mật khẩu hoặc Số điện thoại + mã OTP
   (tự động nhận diện tài khoản cũ để vào thẳng màn hình chính).
 - Quản lý tài khoản: xem/cập nhật tên hiển thị, đổi ảnh đại diện, đăng xuất,
   hiển thị SĐT hoặc Email tương ứng trên trang cá nhân của mình và người khác.
-=======
-- Đăng nhập / đăng ký bằng Số điện thoại + mã OTP (tự động nhận diện tài khoản
-  cũ để vào thẳng màn hình chính).
-- Quản lý tài khoản: xem/cập nhật tên hiển thị, đổi ảnh đại diện, đăng xuất,
-  xem trang cá nhân của người dùng khác.
->>>>>>> 39dbfa31ba9c1a0085bcb0936944cd7de35472de
 - Hệ thống Bạn bè & Lời mời kết bạn: gửi/hủy lời mời, chấp nhận/từ chối,
   chặn nhắn tin 1-1 khi chưa là bạn bè.
 - Tìm kiếm người dùng: tìm bạn bè theo tên hoặc tìm người lạ theo số điện thoại.
@@ -82,11 +69,7 @@ app/src/test/java/vn/edu/course/chat/
 
 5. PHÂN CÔNG THÀNH VIÊN (5 THÀNH VIÊN - 20% / NGƯỜI)
 ----------------------------------------------------
-<<<<<<< HEAD
 - Thành viên 1 (20%): Xác thực Email/Mật khẩu & SĐT/OTP, Splash, kiểm tra tài khoản cũ, Utils & Users.
-=======
-- Thành viên 1 (20%): Xác thực SĐT/OTP, Splash, kiểm tra tài khoản cũ, Utils & Users.
->>>>>>> 39dbfa31ba9c1a0085bcb0936944cd7de35472de
 - Thành viên 2 (20%): MainActivity, danh sách chat gần đây, tìm kiếm & hệ thống kết bạn.
 - Thành viên 3 (20%): Chat 1-1 real-time, Online/Typing/Seen, tương tác & lọc tin nhắn.
 - Thành viên 4 (20%): Tạo & quản lý nhóm chat, quản lý Profile, xem Profile, đa ngôn ngữ.
@@ -96,13 +79,9 @@ app/src/test/java/vn/edu/course/chat/
 ---------------------------------
 1. Clone repository về máy và mở bằng Android Studio.
 2. Đảm bảo file `app/google-services.json` đã cấu hình đúng project Firebase
-<<<<<<< HEAD
    (bật Email/Password Auth, Phone Auth, Realtime Database và thêm SHA-1/SHA-256).
    Lưu ý: Với gói Firebase Spark (miễn phí), sử dụng Email/Mật khẩu hoặc thêm
    số vào mục "Phone numbers for testing" để test OTP (SMS thật yêu cầu gói Blaze).
-=======
-   (bật Phone Auth và Realtime Database).
->>>>>>> 39dbfa31ba9c1a0085bcb0936944cd7de35472de
 3. Trên Supabase Dashboard, tạo public bucket `chat-media` và bật Storage
    Policies cho phép `SELECT` và `INSERT` với role `anon`.
 4. Chạy Unit Test:
