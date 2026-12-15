@@ -53,6 +53,17 @@ public class Utils {
     }
 
     /**
+     * Hiển thị số điện thoại (+84 ...) nếu có, ngược lại hiển thị email.
+     */
+    public static String formatContactInfo(String phone, String email) {
+        if (phone != null && !phone.trim().isEmpty()) {
+            String display = phone.startsWith("0") ? phone.substring(1) : phone;
+            return "+84 " + display;
+        }
+        return email != null ? email : "";
+    }
+
+    /**
      * Định dạng thời gian hiển thị cho danh sách chat gần đây.
      */
     public static String formatTimestamp(long timestampMillis) {

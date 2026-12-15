@@ -81,10 +81,12 @@ public class ProfileFragment extends Fragment {
             if (user != null) {
                 binding.etUsername.setText(user.getUserName());
                 String phone = user.getPhoneNumber();
-                if (phone != null && !phone.isEmpty()) {
-                    String display = phone.startsWith("0") ? phone.substring(1) : phone;
-                    binding.tvPhoneNumber.setText("+84 " + display);
+                String email = user.getEmail();
+                if ((email == null || email.isEmpty())
+                        && Utils.getFirebaseAuthInstance().getCurrentUser() != null) {
+                    email = Utils.getFirebaseAuthInstance().getCurrentUser().getEmail();
                 }
+                binding.tvPhoneNumber.setText(Utils.formatContactInfo(phone, email));
                 ImageLoader.load(binding.ivAvatar, user.getAvatarUrl(), R.drawable.ic_person);
             }
         });

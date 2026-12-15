@@ -93,6 +93,37 @@ public class AuthViewModel extends ViewModel {
         signInWithCredential(credential, activity);
     }
 
+    public void signInWithEmail(String email, String password, Activity activity) {
+        _errorMessage.setValue(null);
+        Utils.getFirebaseAuthInstance()
+                .signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(activity, task -> {
+                    if (!task.isSuccessful() && task.getException() != null) {
+                        Log.e("AuthViewModel", "Email sign in failed", task.getException());
+                        _errorMessage.setValue(task.getException().getMessage());
+                    }
+                    _isSignedIn.setValue(task.isSuccessful());
+                });
+    }
+
+    public void signUpWithEmail(String email, String password, Activity activity) {
+        _errorMessage.setValue(null);
+        Utils.getFirebaseAuthInstance()
+                .createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(activity, task -> {
+                    if (!task.isSuccessful() && task.getException() != null) {
+                        Log.e("AuthViewModel", "Email sign up failed", task.getException());
+                        _errorMessage.setValue(task.getException().getMessage());
+                    }
+                    _isSignedIn.setValue(task.isSuccessful());
+                });
+    }
+
+    public void resetSignInState() {
+        _isSignedIn.setValue(null);
+        _errorMessage.setValue(null);
+    }
+
     private void signInWithCredential(PhoneAuthCredential credential, Activity activity) {
         Utils.getFirebaseAuthInstance()
                 .signInWithCredential(credential)

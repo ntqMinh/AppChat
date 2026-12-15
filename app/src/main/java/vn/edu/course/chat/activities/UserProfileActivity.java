@@ -183,8 +183,7 @@ public class UserProfileActivity extends AppCompatActivity {
                         userName = user.getUserName() != null ? user.getUserName() : "";
                         phoneNumber = user.getPhoneNumber() != null ? user.getPhoneNumber() : "";
                         binding.tvUserName.setText(userName);
-                        String display = phoneNumber.startsWith("0") ? phoneNumber.substring(1) : phoneNumber;
-                        binding.tvPhoneNumber.setText("+84 " + display);
+                        binding.tvPhoneNumber.setText(Utils.formatContactInfo(phoneNumber, user.getEmail()));
                         ImageLoader.load(binding.ivAvatar, user.getAvatarUrl(), R.drawable.ic_person);
                     }
                 });

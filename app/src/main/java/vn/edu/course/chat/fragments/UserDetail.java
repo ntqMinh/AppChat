@@ -22,6 +22,7 @@ public class UserDetail extends Fragment {
     private FragmentUserDetailBinding binding;
     private String username = "";
     private String userNumber = "";
+    private String userEmail = "";
     private String userId = "";
 
     @Nullable
@@ -37,10 +38,19 @@ public class UserDetail extends Fragment {
     }
 
     private void getDetails() {
-        // Lấy số điện thoại và userId trước khi người dùng bấm nút
+        // Lấy số điện thoại/email và userId trước khi người dùng bấm nút
         Bundle bundle = getArguments();
         if (bundle != null) {
-            userNumber = String.valueOf(bundle.getString("number"));
+            String num = bundle.getString("number");
+            userNumber = num != null ? num : "";
+            String email = bundle.getString("email");
+            userEmail = email != null ? email : "";
+        }
+        if (userEmail.isEmpty() && Utils.getFirebaseAuthInstance().getCurrentUser() != null) {
+            String authEmail = Utils.getFirebaseAuthInstance().getCurrentUser().getEmail();
+            if (authEmail != null) {
+                userEmail = authEmail;
+            }
         }
         userId = Utils.getUserId();
 
@@ -51,6 +61,7 @@ public class UserDetail extends Fragment {
                 binding.etUsername.setError("User name cannot be empty");
             } else {
                 Users user = new Users(userId, userNumber, username);
+                user.setEmail(userEmail);
 
                 FirebaseDatabase.getInstance()
                         .getReference("AllUsers")

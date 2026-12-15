@@ -4,12 +4,14 @@ public class Users {
 
     private String uid;
     private String phoneNumber;
+    private String email;
     private String userName;
     private String avatarUrl;
     private boolean online;
     private long lastSeen;
 
     public Users() {
+        this.email = "";
         this.avatarUrl = "";
         this.online = false;
         this.lastSeen = 0;
@@ -18,6 +20,7 @@ public class Users {
     public Users(String uid, String phoneNumber, String userName) {
         this.uid = uid;
         this.phoneNumber = phoneNumber;
+        this.email = "";
         this.userName = userName;
         this.avatarUrl = "";
         this.online = false;
@@ -27,6 +30,7 @@ public class Users {
     public Users(String uid, String phoneNumber, String userName, String avatarUrl) {
         this.uid = uid;
         this.phoneNumber = phoneNumber;
+        this.email = "";
         this.userName = userName;
         this.avatarUrl = avatarUrl != null ? avatarUrl : "";
         this.online = false;
@@ -47,6 +51,14 @@ public class Users {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getUserName() {
