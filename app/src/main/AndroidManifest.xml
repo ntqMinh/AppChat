@@ -17,6 +17,7 @@
         android:theme="@style/Theme.Chat">
         <activity
             android:name=".activities.MainActivity"
+            android:configChanges="locale|layoutDirection"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

@@ -10,7 +10,7 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="Mon Chat"
+        app:title="@string/app_name"
         android:id="@+id/toolbar"
         android:background="@color/blue"
         app:menu="@menu/toolbar_menu"

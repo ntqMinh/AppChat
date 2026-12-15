@@ -594,10 +594,23 @@ public class ChatActivity extends AppCompatActivity {
         }
     }
 
+    private static class ForwardTarget {
+        final String roomId;
+        final Users user;
+        final String label;
+
+        ForwardTarget(String roomId, Users user, String label) {
+            this.roomId = roomId;
+            this.user = user;
+            this.label = label;
+        }
+    }
+
     private void showForwardDialog(MessageModel msg) {
         String myUid = Utils.getUserId();
-        FirebaseDatabase.getInstance()
-                .getReference("Friends")
+        FirebaseDatabase db = FirebaseDatabase.getInstance();
+
+        db.getReference("Friends")
                 .child(myUid)
                 .get()
                 .addOnSuccessListener(friendSnap -> {
@@ -608,44 +621,72 @@ public class ChatActivity extends AppCompatActivity {
                         }
                     }
 
-                    FirebaseDatabase.getInstance()
-                            .getReference("AllUsers")
+                    db.getReference("AllUsers")
                             .child("Users")
                             .get()
-                            .addOnSuccessListener(snapshot -> {
-                                List<Users> targets = new ArrayList<>();
+                            .addOnSuccessListener(userSnap -> {
+                                List<ForwardTarget> targets = new ArrayList<>();
                                 List<String> names = new ArrayList<>();
-                                for (DataSnapshot child : snapshot.getChildren()) {
+                                for (DataSnapshot child : userSnap.getChildren()) {
                                     Users u = child.getValue(Users.class);
                                     if (u != null && u.getUid() != null && friendIds.contains(u.getUid())) {
-                                        targets.add(u);
-                                        names.add(u.getUserName() != null ? u.getUserName() : u.getPhoneNumber());
+                                        String displayName = u.getUserName() != null
+                                                ? u.getUserName()
+                                                : u.getPhoneNumber();
+                                        targets.add(new ForwardTarget(
+                                                Utils.getChatRoomId(myUid, u.getUid()), u, displayName));
+                                        names.add(displayName);
                                     }
                                 }
-                                if (targets.isEmpty()) return;
-                                new AlertDialog.Builder(this)
-                                        .setTitle(getString(R.string.forward_to_title))
-                                        .setItems(names.toArray(new String[0]), (d, which) ->
-                                                forwardMessageToUser(msg, targets.get(which)))
-                                        .show();
+
+                                db.getReference("ChatRoom")
+                                        .get()
+                                        .addOnSuccessListener(roomSnap -> {
+                                            for (DataSnapshot child : roomSnap.getChildren()) {
+                                                ChatRoomModel room = child.getValue(ChatRoomModel.class);
+                                                if (room != null && room.isGroup()
+                                                        && room.getUserIds() != null
+                                                        && room.getUserIds().contains(myUid)) {
+                                                    String roomId = room.getChatRoomId() != null && !room.getChatRoomId().isEmpty()
+                                                            ? room.getChatRoomId()
+                                                            : child.getKey();
+                                                    if (roomId == null || roomId.isEmpty()) continue;
+                                                    String groupName = room.getGroupName() != null && !room.getGroupName().isEmpty()
+                                                            ? room.getGroupName()
+                                                            : getString(R.string.group_chat_default);
+                                                    String label = getString(R.string.forward_group_label, groupName);
+                                                    targets.add(new ForwardTarget(roomId, null, label));
+                                                    names.add(label);
+                                                }
+                                            }
+
+                                            if (targets.isEmpty()) {
+                                                Toast.makeText(this, getString(R.string.forward_no_targets), Toast.LENGTH_SHORT).show();
+                                                return;
+                                            }
+                                            new AlertDialog.Builder(this)
+                                                    .setTitle(getString(R.string.forward_to_title))
+                                                    .setItems(names.toArray(new String[0]), (d, which) ->
+                                                            forwardMessageToTarget(msg, targets.get(which)))
+                                                    .show();
+                                        });
                             });
                 });
     }
 
-    private void forwardMessageToUser(MessageModel msg, Users target) {
+    private void forwardMessageToTarget(MessageModel msg, ForwardTarget target) {
         String myUid = Utils.getUserId();
-        String targetRoomId = Utils.getChatRoomId(myUid, target.getUid());
         DatabaseReference targetRoomRef = FirebaseDatabase.getInstance()
                 .getReference("ChatRoom")
-                .child(targetRoomId);
+                .child(target.roomId);
 
         long now = System.currentTimeMillis();
         targetRoomRef.get().addOnSuccessListener(snapshot -> {
-            if (!snapshot.exists()) {
+            if (!snapshot.exists() && target.user != null) {
                 ArrayList<String> ids = new ArrayList<>();
                 ids.add(myUid);
-                ids.add(target.getUid());
-                ChatRoomModel room = new ChatRoomModel(targetRoomId, ids, now, myUid);
+                ids.add(target.user.getUid());
+                ChatRoomModel room = new ChatRoomModel(target.roomId, ids, now, myUid);
                 targetRoomRef.setValue(room);
             }
             String preview = getMessagePreviewText(msg);

@@ -153,6 +153,13 @@ public class ProfileFragment extends Fragment {
     }
 
     private void setLanguage(String langTag) {
+        LocaleListCompat current = AppCompatDelegate.getApplicationLocales();
+        String currentTag = current.isEmpty()
+                ? getResources().getConfiguration().getLocales().get(0).getLanguage()
+                : current.toLanguageTags();
+        if (currentTag.startsWith(langTag)) {
+            return;
+        }
         LocaleListCompat locales = LocaleListCompat.forLanguageTags(langTag);
         AppCompatDelegate.setApplicationLocales(locales);
     }

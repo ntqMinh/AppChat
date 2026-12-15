@@ -94,6 +94,7 @@ public class SearchUserActivity extends AppCompatActivity {
         if (myUid.isEmpty()) return;
 
         boolean phoneSearch = isPhoneQuery(searchText);
+        boolean emailSearch = isEmailQuery(searchText);
 
         FirebaseDatabase.getInstance()
                 .getReference("Friends")
@@ -106,12 +107,12 @@ public class SearchUserActivity extends AppCompatActivity {
                             friendIds.add(c.getKey());
                         }
                     }
-                    queryUsers(searchText, phoneSearch, friendIds);
+                    queryUsers(searchText, phoneSearch, emailSearch, friendIds);
                 })
-                .addOnFailureListener(e -> queryUsers(searchText, phoneSearch, new HashSet<>()));
+                .addOnFailureListener(e -> queryUsers(searchText, phoneSearch, emailSearch, new HashSet<>()));
     }
 
-    private void queryUsers(String searchText, boolean phoneSearch, Set<String> friendIds) {
+    private void queryUsers(String searchText, boolean phoneSearch, boolean emailSearch, Set<String> friendIds) {
         String normalizedQuery = Utils.normalizePhoneNumber(searchText);
         String lowerQuery = searchText.toLowerCase(Locale.getDefault());
 
@@ -130,6 +131,13 @@ public class SearchUserActivity extends AppCompatActivity {
                             if (!normalizedQuery.isEmpty() && normalizedUserPhone.contains(normalizedQuery)) {
                                 results.add(u);
                             }
+                        } else if (emailSearch) {
+                            String userEmail = u.getEmail() != null
+                                    ? u.getEmail().toLowerCase(Locale.getDefault())
+                                    : "";
+                            if (!lowerQuery.isEmpty() && userEmail.contains(lowerQuery)) {
+                                results.add(u);
+                            }
                         } else if (friendIds.contains(u.getUid())) {
                             String name = u.getUserName() != null
                                     ? u.getUserName().toLowerCase(Locale.getDefault())
@@ -143,7 +151,7 @@ public class SearchUserActivity extends AppCompatActivity {
                     if (results.isEmpty()) {
                         Toast.makeText(
                                 this,
-                                phoneSearch
+                                (phoneSearch || emailSearch)
                                         ? getString(R.string.no_user_found)
                                         : getString(R.string.search_name_friends_only),
                                 Toast.LENGTH_LONG
@@ -156,5 +164,9 @@ public class SearchUserActivity extends AppCompatActivity {
 
     public static boolean isPhoneQuery(String input) {
         return input != null && input.matches("^[+\\d\\s.-]+$");
+    }
+
+    public static boolean isEmailQuery(String input) {
+        return input != null && input.contains("@");
     }
 }

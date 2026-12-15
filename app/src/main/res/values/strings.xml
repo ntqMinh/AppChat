@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mon Chat</string>
+    <string name="app_name">G3 Chat</string>
     <string name="tab_chats">Chats</string>
     <string name="tab_profile">Profile</string>
     <string name="search_title">Search User</string>
-    <string name="search_hint">Search by name or phone</string>
+    <string name="search_hint">Search by name, phone or email</string>
     <string name="create_group_title">Create Group</string>
     <string name="group_name_hint">Group Name</string>
     <string name="select_members">Select Members</string>
@@ -76,6 +76,8 @@
     <string name="cancel">Cancel</string>
     <string name="forward_to_title">Forward to</string>
     <string name="forwarded_success">Message forwarded</string>
+    <string name="forward_group_label">[Group] %1$s</string>
+    <string name="forward_no_targets">No friends or groups to forward to</string>
 
     <string name="group_info_title">Group Info</string>
     <string name="member_count_fmt">%1$d members</string>
@@ -110,6 +112,6 @@
     <string name="request_sent_msg">Friend request sent</string>
     <string name="request_cancelled_msg">Friend request cancelled</string>
     <string name="friend_required_to_chat">You must be friends to send messages</string>
-    <string name="search_name_friends_only">Only friends can be searched by name. Enter a phone number to find strangers.</string>
+    <string name="search_name_friends_only">Only friends can be searched by name. Enter a phone number or email to find strangers.</string>
     <string name="no_user_found">No matching user found</string>
 </resources>

@@ -1,6 +1,7 @@
 package vn.edu.course.chat.activities;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
 import vn.edu.course.chat.R;
 import vn.edu.course.chat.Utils;
@@ -105,5 +107,18 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(KEY_SELECTED_TAB, selectedTabId);
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        binding.toolbar.setTitle(R.string.app_name);
+        binding.bottomNavView.getMenu().findItem(R.id.chats).setTitle(R.string.tab_chats);
+        binding.bottomNavView.getMenu().findItem(R.id.profile).setTitle(R.string.tab_profile);
+        Fragment current = selectedTabId == R.id.profile ? new ProfileFragment() : new ChatFragment();
+        getSupportFragmentManager().beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .replace(binding.frameLayout.getId(), current)
+                .commitAllowingStateLoss();
     }
 }

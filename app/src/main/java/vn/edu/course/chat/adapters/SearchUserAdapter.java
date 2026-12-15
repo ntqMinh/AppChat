@@ -49,9 +49,7 @@ public class SearchUserAdapter extends RecyclerView.Adapter<SearchUserAdapter.Us
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         Users model = users.get(position);
-        String phone = model.getPhoneNumber() != null ? model.getPhoneNumber() : "";
-        String displayPhone = phone.startsWith("0") ? phone.substring(1) : phone;
-        holder.userNumber.setText("+84 " + displayPhone);
+        holder.userNumber.setText(Utils.formatContactInfo(model.getPhoneNumber(), model.getEmail()));
 
         boolean isSelf = model.getUid() != null && model.getUid().equals(Utils.getUserId());
         boolean isFriend = model.getUid() != null && friendIds.contains(model.getUid());

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mon Chat</string>
+    <string name="app_name">G3 Chat</string>
     <string name="tab_chats">Trò chuyện</string>
     <string name="tab_profile">Tài khoản</string>
     <string name="search_title">Tìm người dùng</string>
-    <string name="search_hint">Tìm theo tên hoặc SĐT</string>
+    <string name="search_hint">Tìm theo tên, SĐT hoặc email</string>
     <string name="create_group_title">Tạo nhóm chat</string>
     <string name="group_name_hint">Tên nhóm</string>
     <string name="select_members">Chọn thành viên</string>
@@ -76,6 +76,8 @@
     <string name="cancel">Hủy</string>
     <string name="forward_to_title">Chuyển tiếp đến</string>
     <string name="forwarded_success">Đã chuyển tiếp tin nhắn</string>
+    <string name="forward_group_label">[Nhóm] %1$s</string>
+    <string name="forward_no_targets">Không có bạn bè hoặc nhóm để chuyển tiếp</string>
 
     <string name="group_info_title">Thông tin nhóm</string>
     <string name="member_count_fmt">%1$d thành viên</string>
@@ -110,6 +112,6 @@
     <string name="request_sent_msg">Đã gửi lời mời kết bạn</string>
     <string name="request_cancelled_msg">Đã hủy lời mời kết bạn</string>
     <string name="friend_required_to_chat">Hai bạn cần kết bạn để có thể nhắn tin</string>
-    <string name="search_name_friends_only">Chỉ tìm được theo tên với người đã kết bạn. Hãy nhập số điện thoại để tìm người lạ.</string>
+    <string name="search_name_friends_only">Chỉ tìm được theo tên với người đã kết bạn. Hãy nhập SĐT hoặc email để tìm người lạ.</string>
     <string name="no_user_found">Không tìm thấy người dùng phù hợp</string>
 </resources>
