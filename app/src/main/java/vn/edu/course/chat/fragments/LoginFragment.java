@@ -75,6 +75,11 @@ public class LoginFragment extends Fragment {
         if (isEmailMode) {
             binding.layoutEmail.setVisibility(View.VISIBLE);
             binding.layoutPhone.setVisibility(View.GONE);
+            binding.tilConfirmPassword.setVisibility(isSignUpMode ? View.VISIBLE : View.GONE);
+            if (!isSignUpMode) {
+                binding.etConfirmPassword.setText("");
+                binding.etConfirmPassword.setError(null);
+            }
             binding.tvToggleEmailMode.setVisibility(View.VISIBLE);
             binding.tvTitle.setText(isSignUpMode ? "Sign Up to use" : "Sign In to use");
             binding.btnContinue.setText(isSignUpMode ? "Sign Up" : "Sign In");
@@ -119,6 +124,14 @@ public class LoginFragment extends Fragment {
         if (password.length() < 6) {
             binding.etPassword.setError("Password must be at least 6 characters");
             return;
+        }
+        if (isSignUpMode) {
+            String confirmPassword = binding.etConfirmPassword.getText() != null
+                    ? binding.etConfirmPassword.getText().toString() : "";
+            if (!confirmPassword.equals(password)) {
+                binding.etConfirmPassword.setError("Passwords do not match");
+                return;
+            }
         }
 
         pendingEmail = email;
